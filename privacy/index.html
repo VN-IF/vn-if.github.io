@@ -50,6 +50,10 @@
   th { background: #f3efe8; font-weight: 650; }
   td code { font-size: 13px; background: #f3efe8; padding: 1px 5px; border-radius: 3px; }
   hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0 0; }
+  .lang { font-size: 14px; margin: 0 0 22px; color: var(--ink-faint); }
+  .lang a { color: var(--ink-soft); text-decoration: none; padding: 2px 2px; }
+  .lang a:hover { text-decoration: underline; }
+  .lang a[aria-current="page"] { color: var(--red); font-weight: 700; }
   .fr { margin-top: 44px; }
   .fr h2:first-of-type { margin-top: 0; }
   footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 13.5px; }
@@ -63,13 +67,19 @@
 <body>
 <div class="wrap">
 
+<nav class="lang" aria-label="Ngôn ngữ / Langue / Language">
+  <a href="./" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a> ·
+  <a href="fr/" lang="fr" hreflang="fr">Français</a> ·
+  <a href="en/" lang="en" hreflang="en">English</a>
+</nav>
+
 <header>
   <p class="eyebrow">AVI Connect</p>
   <h1>Chính sách bảo mật dữ liệu cá nhân</h1>
   <p class="sub">Ứng dụng AVI Connect — Hội Sinh viên Việt Nam tại INSA Lyon</p>
   <p class="meta">
-    Phiên bản 1.0 · Có hiệu lực từ 10/09/2026<br>
-    Bản tiếng Pháp (résumé en français) ở cuối trang.
+    Phiên bản 1.0 · Có hiệu lực từ 09/11/2026<br>
+    Bản tiếng Pháp (résumé en français) ở cuối trang; bản đầy đủ có tại <a href="fr/">Français</a> và <a href="en/">English</a>.
   </p>
 </header>
 
@@ -108,6 +118,8 @@
   <li>Ngày sang Pháp, loại visa, ngày hết hạn VLS-TS — dùng để nhắc bạn đúng hạn thủ tục hành chính</li>
   <li>Ngôn ngữ ưu tiên và tuỳ chọn nhận thông báo</li>
 </ul>
+
+<p>Ngôn ngữ bạn chọn trong Cài đặt (Tiếng Việt, Français hoặc English) được lưu trên thiết bị của bạn cùng các tuỳ chọn khác của app (trong vùng lưu trữ an toàn của hệ điều hành, hoặc trong bộ nhớ của trình duyệt với bản web) và trong trường hồ sơ “ngôn ngữ ưu tiên” để máy chủ biết bạn muốn dùng ngôn ngữ nào. Ở lần mở app đầu tiên, app đọc ngôn ngữ của thiết bị để chọn ngôn ngữ mặc định; thông tin này không được gửi đi đâu, ngoại trừ việc trở thành tuỳ chọn ngôn ngữ ưu tiên nói trên.</p>
 
 <div class="note">
   <p><strong>Ngày sinh — dữ liệu nhạy cảm, thu thập có điều kiện.</strong> Chúng tôi <strong>chỉ</strong> hỏi ngày sinh nếu bạn sang Pháp với visa mineur (chưa đủ 18 tuổi), và <strong>chỉ dùng</strong> để tính đúng thời điểm bạn phải làm hồ sơ titre de séjour sau sinh nhật 18 tuổi — một hạn chót pháp lý mà bỏ lỡ sẽ khiến bạn cư trú bất hợp pháp. Bạn có thể bỏ qua ô này; khi đó nhắc nhở sẽ không có đếm ngược. Không ai ngoài bạn nhìn thấy ngày sinh của bạn.</p>
@@ -342,6 +354,8 @@
 <div class="fr" lang="fr">
 <h2>Résumé en français</h2>
 
+<p>La traduction française complète de cette politique est disponible ici : <a href="fr/">version française intégrale</a>.</p>
+
 <p>Ce document est rédigé en vietnamien car il s'adresse aux membres de l'association, tous vietnamophones. Ce résumé reprend les mentions obligatoires de l'article 13 du RGPD.</p>
 
 <p><strong>Responsable de traitement :</strong> Association des Étudiants Vietnamiens à l'INSA de Lyon, 20 avenue Albert Einstein, 69100 Villeurbanne, France. Contact : <a href="mailto:avi.resp@asso-insa-lyon.fr">avi.resp@asso-insa-lyon.fr</a>.</p>
@@ -365,7 +379,7 @@
 
 <footer>
   AVI Connect — Hội Sinh viên Việt Nam tại INSA Lyon<br>
-  Chính sách bảo mật phiên bản 1.0 · 10/09/2026
+  Chính sách bảo mật phiên bản 1.0 · 09/11/2026
 </footer>
 
 </div>

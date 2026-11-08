@@ -6,11 +6,13 @@ Trang công khai của **Hội Sinh viên Việt Nam tại INSA Lyon (AVI)**, ph
 
 ## Repo này để làm gì
 
-Chứa các tài liệu **bắt buộc phải công khai** của ứng dụng AVI Connect. Hiện tại là một trang:
+Chứa các tài liệu **bắt buộc phải công khai** của ứng dụng AVI Connect. Hiện tại là một trang chính sách bảo mật, có ba ngôn ngữ:
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `/privacy/` | Chính sách bảo mật dữ liệu cá nhân (tiếng Việt + résumé tiếng Pháp) |
+| `/privacy/` | Chính sách bảo mật dữ liệu cá nhân — tiếng Việt (bản tham chiếu, URL mà app mở) + résumé tiếng Pháp |
+| `/privacy/fr/` | Bản dịch tiếng Pháp đầy đủ |
+| `/privacy/en/` | Bản dịch tiếng Anh đầy đủ |
 
 ## Vì sao nó tách khỏi `aviconnect-mobile`
 
@@ -36,7 +38,7 @@ Sau khi đổi phải ship lại OTA thì app mới nhận URL mới.
 
 Sửa HTML rồi push lên `main`. GitHub Pages tự deploy trong 1–2 phút. File `.nojekyll` tắt Jekyll nên HTML được phục vụ nguyên trạng — không có bước build nào để hỏng.
 
-Khi sửa chính sách bảo mật, nhớ cập nhật **ngày hiệu lực** ở đầu trang và ở footer (hai chỗ), và giữ cho bản tiếng Việt với bản résumé tiếng Pháp không nói khác nhau.
+Khi sửa chính sách bảo mật, nhớ cập nhật **ngày hiệu lực** ở đầu trang và ở footer (hai chỗ), và giữ cho bản tiếng Việt, résumé tiếng Pháp và hai bản dịch đầy đủ `fr/`, `en/` không nói khác nhau (bản tiếng Việt là bản tham chiếu). Ngày hiệu lực xuất hiện ở hai chỗ trên **mỗi** trang, tức sáu chỗ cả thảy.
 
 ## Nội dung phải khớp với sản phẩm thật
 
