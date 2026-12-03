@@ -2,7 +2,7 @@
 
 Trang công khai của **AVI — Association des Vietnamiens à l'INSA de Lyon** (Hội Sinh viên Việt Nam tại INSA Lyon), phục vụ bằng GitHub Pages.
 
-🔗 https://vn-if.github.io/ — sắp chuyển sang tên miền riêng **https://avi-insalyon.fr/** (xem mục cuối)
+🔗 **https://avi-insalyon.fr/** — địa chỉ cũ `https://vn-if.github.io/...` tự chuyển hướng sang (xem mục cuối)
 
 ## Repo này để làm gì
 
@@ -48,6 +48,8 @@ URL được cấu hình ở hai nơi, **phải sửa cả hai**:
 
 Sau khi đổi phải ship lại OTA thì app mới nhận URL mới.
 
+Từ 03/12/2026, app vẫn mở `https://vn-if.github.io/privacy/` và GitHub chuyển hướng sang `https://avi-insalyon.fr/privacy/`. Đổi URL trong app sang tên miền mới là việc nên làm, không gấp. Nhưng chừng nào app còn dùng địa chỉ cũ, link chỉ chạy khi tên miền còn sống (xem mục cuối).
+
 ## Cách sửa nội dung
 
 Sửa HTML rồi push lên `main`. GitHub Pages tự deploy trong 1–2 phút. File `.nojekyll` tắt Jekyll nên HTML được phục vụ nguyên trạng — không có bước build nào để hỏng. Xem thử trên máy: `python -m http.server` ở thư mục gốc repo (các đường dẫn bắt đầu bằng `/` nên phải chạy từ gốc, không mở file trực tiếp).
@@ -66,15 +68,42 @@ Mentions légales khẳng định trang **không có cookie, không đo lường
 
 ## Tên miền avi-insalyon.fr
 
-Mua ở OVHcloud ngày 02/12/2026, đứng tên hội, trả trước đến **tháng 12/2029**. Tài khoản OVH tạo bằng Gmail của hội. Cùng đơn hàng có một hộp mail Zimbra Starter (dùng cho `contact@avi-insalyon.fr`) và một gói hosting 100 MB miễn phí **không dùng** — website chạy trên GitHub Pages.
+Mua ở OVHcloud ngày 02/12/2026, đứng tên hội, trả trước đến **tháng 12/2029**. Tài khoản OVH tạo bằng Gmail của hội. Gắn vào trang này ngày 03/12/2026.
 
-Gắn tên miền vào trang này theo **đúng thứ tự**. Đặt tên miền trên GitHub trước khi DNS trỏ về GitHub thì `vn-if.github.io/privacy/` sẽ chuyển hướng sang một tên miền chưa chạy, và link chính sách bảo mật trong app chết theo.
+Đơn hàng ở OVH có ba thứ:
 
-1. Trong OVH → *Noms de domaine* → `avi-insalyon.fr` → *Zone DNS*: xoá các bản ghi `A`/`AAAA` của tên miền gốc và bản ghi của `www` mà OVH tự tạo cho gói hosting, rồi thêm:
-   - `A` cho tên miền gốc → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `AAAA` cho tên miền gốc → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - `CNAME` cho `www` → `vn-if.github.io.`
-   - **Không đụng** các bản ghi `MX`, `SPF`/`TXT` của email.
-2. Xác minh tên miền cho org VN-IF: *Settings của org → Pages → Add a domain*, rồi thêm bản ghi `TXT` mà GitHub đưa vào Zone DNS ở OVH. Bước này để không ai khác gắn được tên miền này vào repo của họ.
-3. Chờ `nslookup avi-insalyon.fr` trả về đúng các IP trên, rồi mới vào *Settings → Pages* của repo này, đặt *Custom domain* = `avi-insalyon.fr`, chờ chứng chỉ HTTPS rồi bật *Enforce HTTPS*.
+- **Tên miền.** DNS do OVH quản lý, DNSSEC đang bật.
+- **Gói hosting 100 MB miễn phí** (`hosting-free-100m`). Website không chạy ở đây, nhưng hộp mail `contact@avi-insalyon.fr` nằm trong gói email MX Plan đi kèm gói này. **Không bao giờ xoá gói hosting**: xoá nó là mất email. OVH có thể báo rằng tên miền không trỏ về gói hosting, cứ bỏ qua.
+- **Một hộp mail Zimbra Starter**, để trống. Email dùng MX Plan, vì chạy cả MX Plan lẫn Zimbra trên cùng một tên miền đòi cấu hình phức tạp hơn nhiều.
+
+### Cấu hình hiện tại
+
+Zone DNS ở OVH (*Noms de domaine* → `avi-insalyon.fr` → *Zone DNS*):
+
+| Tên | Loại | Giá trị | Dùng cho |
+|---|---|---|---|
+| (để trống) | `A` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` | Website (GitHub Pages) |
+| (để trống) | `AAAA` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` | Website (GitHub Pages) |
+| `www` | `CNAME` | `vn-if.github.io.` | Website — GitHub chuyển `www` về tên miền gốc |
+| `_github-pages-challenge-vn-if` | `TXT` | mã GitHub cấp | Xác minh tên miền cho org VN-IF, để không ai khác gắn được nó vào repo của họ |
+| (để trống) | `MX` | `mx1`, `mx2`, `mx3.mail.ovh.net` | Email |
+| (để trống) | `TXT` | `v=spf1 include:mx.ovh.com -all` | Email (chống giả mạo người gửi) |
+
+Các dòng khác do OVH tự tạo (như `TXT 1|www.avi-insalyon.fr`, các bản ghi phục vụ email) cứ để nguyên.
+
+Trên GitHub: *Settings → Pages* của repo này có *Custom domain* = `avi-insalyon.fr` và *Enforce HTTPS* bật. File `CNAME` ở gốc repo do GitHub tạo ra khi đặt tên miền: **đừng xoá**, xoá là trang mất tên miền.
+
+### ⚠️ Những việc dễ làm hỏng
+
+- **Gia hạn tên miền trước tháng 12/2029.** Mọi địa chỉ `vn-if.github.io/...` đều chuyển hướng sang `avi-insalyon.fr`, nên tên miền hết hạn là chết luôn cả link chính sách bảo mật mà app đang mở. Nếu hội quyết định bỏ tên miền, phải gỡ *Custom domain* trong *Settings → Pages* **trước** ngày hết hạn, để `vn-if.github.io` chạy lại như cũ.
+- **Sửa Zone DNS:** chỉ đụng các dòng của website. Tên `www` chỉ được có đúng một bản ghi `CNAME`, không thêm gì khác.
+- **Chuyển DNS khỏi OVH** (sang Cloudflare chẳng hạn): tắt DNSSEC ở OVH trước, chờ 24 giờ rồi mới đổi máy chủ DNS. Làm ngược lại là tên miền không phân giải được nữa, mất cả website lẫn email. Nhớ chép sang đủ các bản ghi email.
+
+### Nếu phải gắn lại từ đầu
+
+Làm theo **đúng thứ tự**. Đặt tên miền trên GitHub trước khi DNS trỏ về GitHub thì `vn-if.github.io/privacy/` sẽ chuyển hướng sang một tên miền chưa chạy, và link chính sách bảo mật trong app chết theo.
+
+1. Trong Zone DNS ở OVH, đưa các dòng của website về đúng bảng trên. Xoá hết các bản ghi khác của `www` trước khi thêm `CNAME`. Không đụng bản ghi email.
+2. Xác minh tên miền cho org VN-IF: *Settings của org → Pages → Add a domain*, rồi thêm bản ghi `TXT` GitHub đưa vào Zone DNS.
+3. Chờ `nslookup avi-insalyon.fr` trả về đúng các IP của GitHub, rồi mới vào *Settings → Pages* của repo này, đặt *Custom domain* = `avi-insalyon.fr`. Chờ chứng chỉ HTTPS (vài phút đến vài giờ) rồi bật *Enforce HTTPS*.
 4. Kiểm tra `https://vn-if.github.io/privacy/` chuyển đúng sang `https://avi-insalyon.fr/privacy/`.
