@@ -22,11 +22,11 @@ Hai việc:
 
 ## Thông tin pháp lý phải giống hệt nhau ở mọi nơi
 
-Tên pháp lý là **ASSOCIATION DES VIETNAMIENS A L'INSA DE LYON** — không có chữ "Étudiants". RNA `W691068232`, SIREN `133353151`, D-U-N-S `290088999`. Trụ sở: BDE INSA de Lyon, 20 avenue Albert Einstein, 69100 Villeurbanne.
+Tên pháp lý là **ASSOCIATION DES VIETNAMIENS A L'INSA DE LYON** — không có chữ "Étudiants". RNA `W691068232`, SIREN `133353151`, D-U-N-S `290088999`. Trụ sở: BDE INSA de Lyon, 20 avenue Albert Einstein, 69100 Villeurbanne. Điện thoại: `06 14 06 32 86` (SIM riêng của hội, có từ 12/2026). Email: `contact@avi-insalyon.fr`.
 
-Người duyệt của Apple và Google đối chiếu tên trên website, trong chính sách bảo mật và trong hồ sơ D-U-N-S. Đổi tên, địa chỉ hay email thì sửa **cùng lúc** ở: footer ba trang chủ, `mentions-legales/`, và mục "ai chịu trách nhiệm dữ liệu" của ba trang `privacy/`.
+Người duyệt của Apple và Google đối chiếu tên trên website, trong chính sách bảo mật và trong hồ sơ D-U-N-S. Đổi tên, địa chỉ, email hay số điện thoại thì sửa **cùng lúc** ở: mục Contact và footer của ba trang chủ, `mentions-legales/`, và mục "ai chịu trách nhiệm dữ liệu" của ba trang `privacy/` (mục này chưa ghi số điện thoại). Số điện thoại và email còn hiện công khai trên Google Play, nên đổi ở đây thì đổi cả trong Play Console.
 
-Mỗi đời chủ tịch cũng phải kiểm tra lại: email `contact@avi-insalyon.fr` còn người đọc không, và link Facebook/Instagram còn đúng không.
+Mỗi đời chủ tịch cũng phải kiểm tra lại: email `contact@avi-insalyon.fr` còn người đọc không, SIM của hội còn hoạt động và đã được bàn giao không, và link Facebook/Instagram còn đúng không. SIM trả trước bỏ lâu không nạp có thể bị nhà mạng cắt rồi cấp số cho người khác, mà số này nhận mã xác minh của các tài khoản của hội.
 
 ## Vì sao nó tách khỏi `aviconnect-mobile`
 
