@@ -85,7 +85,7 @@
 
 <div class="callout">
   <p><strong>The summary in three sentences.</strong> We only collect what is needed for the app to work: the profile you fill in yourself, the questions you send to the AI assistant, and anonymised usage statistics so we know which features are worth keeping.</p>
-  <p>We <strong>do not sell, trade or share your data for advertising purposes</strong>, and we do not use any third-party tracking tools.</p>
+  <p>We <strong>do not sell, trade or share your data for advertising purposes</strong>, and we do not use any third-party advertising or tracking tools. The map on Android, however, is provided by Google and sends it some technical data by itself, see section 2.8.</p>
   <p>You can download all of your data or permanently delete your account, directly in the app, at any time.</p>
 </div>
 
@@ -155,6 +155,13 @@
 <h3>2.7 Push notifications</h3>
 <p>If you agree to receive notifications, your device gives the app a <em>push token</em> — an identifier used to deliver notifications to the right device. We store this token and delete it when you sign out or turn notifications off.</p>
 
+<h3>2.8 Technical data</h3>
+<ul>
+  <li><strong>Server logs.</strong> Each time the app calls the server, the server records the time, the address called (including the words you search for in the app), the result, the IP address and the type of device. These logs are not meant to hold your name, your email or your questions, and are kept for <strong>7 days</strong> to fix errors and protect the service.</li>
+  <li><strong>Map on Android.</strong> The map uses the Google Maps library, which by itself sends Google crash reports, device information (model, Android version), the IP address, the gestures made on the map and a random identifier that does not say who you are. Google uses this data to maintain and improve its own services.</li>
+  <li><strong>Notifications and updates.</strong> On Android, Firebase (Google) gives each installation an identifier used to deliver push notifications. When it opens, the app asks Expo whether an update is available, sending the operating system and a random identifier for the installation.</li>
+</ul>
+
 <h2>3. What we use your data for, and on what lawful basis</h2>
 
 <div class="tablewrap">
@@ -218,6 +225,11 @@
       <td>Reports, a copy of the reported content, the decision; the version of the terms accepted</td>
       <td>Legitimate interests — Art. 6(1)(f)</td>
     </tr>
+    <tr>
+      <td>Run the service, fix errors and protect it; update the app</td>
+      <td>Technical data (section 2.8)</td>
+      <td>Legitimate interests — Art. 6(1)(f)</td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -261,19 +273,25 @@
     <tr>
       <td><strong>Railway</strong></td>
       <td>Server running the backend</td>
-      <td>Data passing through during processing</td>
+      <td>Data passing through during processing; technical logs (section 2.8)</td>
       <td>EU</td>
     </tr>
     <tr>
       <td><strong>Expo (EAS)</strong></td>
-      <td>Push notification relay service</td>
-      <td>Push token and <strong>notification content</strong></td>
+      <td>Push notification relay service; app updates</td>
+      <td>Push token and <strong>notification content</strong>; operating system and a random identifier for the installation</td>
       <td>United States 🇺🇸</td>
     </tr>
     <tr>
       <td><strong>Google</strong></td>
-      <td>The association's mailbox, which sends sign-in links; sign-in with Google; maps on Android</td>
-      <td>Email at sign-in; map loading requests</td>
+      <td>The association's mailbox, which sends sign-in links; sign-in with Google; maps and push notifications (Firebase) on Android</td>
+      <td>Email at sign-in; map loading requests and technical data from the map (section 2.8); push token and notification content</td>
+      <td>United States 🇺🇸</td>
+    </tr>
+    <tr>
+      <td><strong>Apple</strong></td>
+      <td>Push notifications and maps on iPhone</td>
+      <td>Push token and notification content; map loading requests</td>
       <td>United States 🇺🇸</td>
     </tr>
     <tr>
@@ -292,10 +310,10 @@
 </table>
 </div>
 
-<p>These parties process data <strong>on our instructions</strong> and may not use it for their own purposes.</p>
+<p>These parties process data <strong>on our instructions</strong> and may not use it for their own purposes, <strong>except for the technical data from the map</strong> (section 2.8), which Google uses to maintain and improve its own services.</p>
 
 <div class="note">
-  <p><strong>Transfers of data outside the EU.</strong> Three flows leave the EU: <strong>push notifications</strong> pass through Expo's servers in the United States (so never treat the content of a notification as a private channel), <strong>sign-in with Google</strong> together with <strong>maps on Android</strong> call Google's infrastructure, and <strong>emails containing the sign-in link</strong> are sent from the association's mailbox, which Google provides. These transfers rely on the European Commission's Standard Contractual Clauses (SCCs) and the EU–US Data Privacy Framework. To limit them as much as possible: turn off push notifications and sign in with an email link; only your email address then goes through Google, to send the link.</p>
+  <p><strong>Transfers of data outside the EU.</strong> The following flows leave the EU: <strong>push notifications</strong> pass through Expo's servers in the United States, then through Google (Android) or Apple (iPhone) (so never treat the content of a notification as a private channel), <strong>sign-in with Google</strong> together with <strong>maps on Android</strong> call Google's infrastructure, <strong>emails containing the sign-in link</strong> are sent from the association's mailbox, which Google provides, and the <strong>check for updates</strong> calls Expo. These transfers rely on the European Commission's Standard Contractual Clauses (SCCs) and the EU–US Data Privacy Framework. To limit them as much as possible: turn off push notifications and sign in with an email link; Google then only receives your email address, to send the link, and, on Android, the technical data in section 2.8.</p>
   <p>Everything else — profile, AI assistant questions, usage statistics — <strong>does not leave the EU</strong>.</p>
 </div>
 
@@ -312,6 +330,7 @@
     <tr><td>Mentor profile and embedding</td><td>Until you delete your profile or your account</td></tr>
     <tr><td>History of conversations with the assistant</td><td>Until you delete your account</td></tr>
     <tr><td><strong>Usage statistics</strong></td><td><strong>13 months</strong>, then automatically and permanently deleted</td></tr>
+    <tr><td>Technical server logs</td><td><strong>7 days</strong></td></tr>
     <tr><td>Push token</td><td>Deleted when you sign out or turn notifications off</td></tr>
     <tr><td>Articles and job postings you publish</td><td>Job postings are kept, but the link to you is removed when you delete your account</td></tr>
     <tr><td>Reports</td><td><strong>12 months</strong> after the decision, then automatically deleted. When you delete your account, your name is removed from the reports you sent, and reports about you are deleted</td></tr>

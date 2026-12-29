@@ -85,7 +85,7 @@
 
 <div class="callout">
   <p><strong>L'essentiel en trois phrases.</strong> Nous ne collectons que ce qui est nécessaire au fonctionnement de l'application : le profil que vous renseignez vous-même, les questions que vous posez à l'assistant IA, et des statistiques d'usage anonymisées pour savoir quelles fonctionnalités méritent d'être conservées.</p>
-  <p>Nous <strong>ne vendons pas, n'échangeons pas et ne partageons pas vos données à des fins publicitaires</strong>, et nous n'utilisons aucun outil de suivi tiers.</p>
+  <p>Nous <strong>ne vendons pas, n'échangeons pas et ne partageons pas vos données à des fins publicitaires</strong>, et nous n'utilisons aucun outil publicitaire ou de suivi tiers. La carte sur Android est toutefois fournie par Google et lui envoie d'elle-même certaines données techniques, voir la section 2.8.</p>
   <p>Vous pouvez à tout moment télécharger l'intégralité de vos données ou supprimer définitivement votre compte, directement dans l'application.</p>
 </div>
 
@@ -155,6 +155,13 @@
 <h3>2.7 Notifications push</h3>
 <p>Si vous acceptez de recevoir des notifications, votre appareil attribue à l'application un <em>jeton push</em> (<em>push token</em>) — un identifiant permettant d'envoyer les notifications au bon appareil. Nous conservons ce jeton et le supprimons lorsque vous vous déconnectez ou désactivez les notifications.</p>
 
+<h3>2.8 Données techniques</h3>
+<ul>
+  <li><strong>Journaux du serveur.</strong> À chaque appel de l'application, le serveur note l'heure, l'adresse appelée (y compris les termes que vous recherchez dans l'application), le résultat, l'adresse IP et le type d'appareil. Ces journaux ne sont pas destinés à contenir votre nom, votre e-mail ni vos questions ; ils sont conservés <strong>7 jours</strong> pour corriger les erreurs et protéger le service.</li>
+  <li><strong>Carte sur Android.</strong> La carte utilise la bibliothèque Google Maps, qui envoie d'elle-même à Google des rapports de plantage, des informations sur l'appareil (modèle, version d'Android), l'adresse IP, les gestes faits sur la carte et un identifiant aléatoire qui ne dit pas qui vous êtes. Google utilise ces données pour maintenir et améliorer ses propres services.</li>
+  <li><strong>Notifications et mises à jour.</strong> Sur Android, Firebase (Google) attribue à chaque installation un identifiant qui sert à acheminer les notifications push. À l'ouverture, l'application demande à Expo si une mise à jour existe, en transmettant le système d'exploitation et un identifiant aléatoire de l'installation.</li>
+</ul>
+
 <h2>3. À quoi servent vos données, et sur quelle base légale</h2>
 
 <div class="tablewrap">
@@ -218,6 +225,11 @@
       <td>Signalements, copie du contenu signalé, décision ; version des conditions acceptée</td>
       <td>Intérêt légitime — art. 6(1)(f)</td>
     </tr>
+    <tr>
+      <td>Faire fonctionner le service, corriger les erreurs et le protéger ; mettre l'application à jour</td>
+      <td>Données techniques (section 2.8)</td>
+      <td>Intérêt légitime — art. 6(1)(f)</td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -261,19 +273,25 @@
     <tr>
       <td><strong>Railway</strong></td>
       <td>Serveur d'exécution du backend</td>
-      <td>Données transitant lors du traitement</td>
+      <td>Données transitant lors du traitement ; journaux techniques (section 2.8)</td>
       <td>UE</td>
     </tr>
     <tr>
       <td><strong>Expo (EAS)</strong></td>
-      <td>Service de relais des notifications push</td>
-      <td>Jeton push et <strong>contenu des notifications</strong></td>
+      <td>Service de relais des notifications push ; mises à jour de l'application</td>
+      <td>Jeton push et <strong>contenu des notifications</strong> ; système d'exploitation et identifiant aléatoire de l'installation</td>
       <td>États-Unis 🇺🇸</td>
     </tr>
     <tr>
       <td><strong>Google</strong></td>
-      <td>Messagerie de l'association, qui envoie les liens de connexion ; connexion avec Google ; cartographie sur Android</td>
-      <td>E-mail lors de la connexion ; requêtes de chargement de la carte</td>
+      <td>Messagerie de l'association, qui envoie les liens de connexion ; connexion avec Google ; cartographie et notifications push (Firebase) sur Android</td>
+      <td>E-mail lors de la connexion ; requêtes de chargement et données techniques de la carte (section 2.8) ; jeton push et contenu des notifications</td>
+      <td>États-Unis 🇺🇸</td>
+    </tr>
+    <tr>
+      <td><strong>Apple</strong></td>
+      <td>Notifications push et cartographie sur iPhone</td>
+      <td>Jeton push et contenu des notifications ; requêtes de chargement de la carte</td>
       <td>États-Unis 🇺🇸</td>
     </tr>
     <tr>
@@ -292,10 +310,10 @@
 </table>
 </div>
 
-<p>Ces prestataires traitent les données <strong>sur nos instructions</strong> et ne peuvent pas les utiliser pour leur propre compte.</p>
+<p>Ces prestataires traitent les données <strong>sur nos instructions</strong> et ne peuvent pas les utiliser pour leur propre compte, <strong>à l'exception des données techniques de la carte</strong> (section 2.8), que Google utilise pour maintenir et améliorer ses propres services.</p>
 
 <div class="note">
-  <p><strong>Transferts de données hors de l'UE.</strong> Trois flux quittent l'UE : les <strong>notifications push</strong>, qui transitent par les serveurs d'Expo aux États-Unis (ne considérez donc jamais le contenu d'une notification comme un canal privé), la <strong>connexion avec Google</strong> ainsi que la <strong>cartographie sur Android</strong>, qui sollicitent l'infrastructure de Google, et les <strong>e-mails contenant le lien de connexion</strong>, envoyés depuis la messagerie de l'association, fournie par Google. Ces transferts reposent sur les clauses contractuelles types (CCT) de la Commission européenne et sur le cadre EU–US Data Privacy Framework. Pour les limiter au maximum : désactivez les notifications push et connectez-vous par lien e-mail ; seule votre adresse e-mail passe alors par Google, pour l'envoi du lien.</p>
+  <p><strong>Transferts de données hors de l'UE.</strong> Les flux suivants quittent l'UE : les <strong>notifications push</strong>, qui transitent par les serveurs d'Expo aux États-Unis, puis par Google (Android) ou Apple (iPhone) (ne considérez donc jamais le contenu d'une notification comme un canal privé), la <strong>connexion avec Google</strong> ainsi que la <strong>cartographie sur Android</strong>, qui sollicitent l'infrastructure de Google, les <strong>e-mails contenant le lien de connexion</strong>, envoyés depuis la messagerie de l'association, fournie par Google, et la <strong>recherche de mises à jour</strong>, qui sollicite Expo. Ces transferts reposent sur les clauses contractuelles types (CCT) de la Commission européenne et sur le cadre EU–US Data Privacy Framework. Pour les limiter au maximum : désactivez les notifications push et connectez-vous par lien e-mail ; Google ne reçoit alors plus que votre adresse e-mail, pour l'envoi du lien, et, sur Android, les données techniques de la section 2.8.</p>
   <p>Tout le reste — profil, questions à l'assistant IA, statistiques d'usage — <strong>ne quitte pas l'UE</strong>.</p>
 </div>
 
@@ -312,6 +330,7 @@
     <tr><td>Profil de mentorat et embedding</td><td>Jusqu'à la suppression de votre profil ou de votre compte</td></tr>
     <tr><td>Historique des échanges avec l'assistant</td><td>Jusqu'à la suppression de votre compte</td></tr>
     <tr><td><strong>Statistiques d'usage</strong></td><td><strong>13 mois</strong>, puis suppression définitive automatique</td></tr>
+    <tr><td>Journaux techniques du serveur</td><td><strong>7 jours</strong></td></tr>
     <tr><td>Jeton push</td><td>Supprimé à la déconnexion ou à la désactivation des notifications</td></tr>
     <tr><td>Articles et offres d'emploi que vous publiez</td><td>Les offres d'emploi sont conservées, mais le lien vous rattachant à elles est supprimé lorsque vous supprimez votre compte</td></tr>
     <tr><td>Signalements</td><td><strong>12 mois</strong> après la décision, puis suppression automatique. Lorsque vous supprimez votre compte, votre nom est retiré des signalements que vous avez envoyés, et les signalements vous concernant sont supprimés</td></tr>

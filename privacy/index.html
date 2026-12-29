@@ -85,7 +85,7 @@
 
 <div class="callout">
   <p><strong>Tóm tắt trong ba câu.</strong> Chúng tôi chỉ thu thập những gì cần để app hoạt động: hồ sơ bạn tự điền, câu hỏi bạn gửi cho trợ lý AI, và số liệu sử dụng ẩn danh hoá để biết tính năng nào đáng giữ.</p>
-  <p>Chúng tôi <strong>không bán, không trao đổi, không chia sẻ dữ liệu của bạn cho mục đích quảng cáo</strong>, và không dùng bất kỳ công cụ theo dõi nào của bên thứ ba.</p>
+  <p>Chúng tôi <strong>không bán, không trao đổi, không chia sẻ dữ liệu của bạn cho mục đích quảng cáo</strong>, và không dùng công cụ quảng cáo hay theo dõi nào của bên thứ ba. Riêng bản đồ trên Android là của Google và tự gửi một số dữ liệu kỹ thuật, xem mục 2.8.</p>
   <p>Bạn có thể tải về toàn bộ dữ liệu của mình hoặc xoá vĩnh viễn tài khoản, ngay trong app, bất cứ lúc nào.</p>
 </div>
 
@@ -155,6 +155,13 @@
 <h3>2.7 Thông báo đẩy</h3>
 <p>Nếu bạn đồng ý nhận thông báo, thiết bị của bạn cấp cho app một <em>push token</em> — một mã định danh để gửi thông báo tới đúng máy. Chúng tôi lưu mã này và xoá nó khi bạn đăng xuất hoặc tắt thông báo.</p>
 
+<h3>2.8 Dữ liệu kỹ thuật</h3>
+<ul>
+  <li><strong>Log của máy chủ.</strong> Mỗi lần app gọi máy chủ, máy chủ ghi lại thời điểm, địa chỉ được gọi (gồm cả từ khoá khi bạn tìm kiếm trong app), kết quả, địa chỉ IP và loại thiết bị. Log này không nhằm ghi tên, email hay nội dung câu hỏi của bạn, và được giữ <strong>7 ngày</strong> để tìm lỗi và bảo vệ dịch vụ.</li>
+  <li><strong>Bản đồ trên Android.</strong> Bản đồ dùng thư viện Google Maps. Thư viện này tự gửi cho Google báo cáo lỗi, thông tin máy (mẫu máy, phiên bản Android), địa chỉ IP, thao tác trên bản đồ và một mã ngẫu nhiên không cho biết bạn là ai. Google dùng các dữ liệu này để duy trì và cải thiện dịch vụ của họ.</li>
+  <li><strong>Thông báo và cập nhật.</strong> Trên Android, Firebase (Google) gán cho mỗi lần cài app một mã để chuyển thông báo đẩy. Khi mở, app hỏi Expo xem có bản cập nhật không, kèm hệ điều hành và một mã ngẫu nhiên của lần cài đó.</li>
+</ul>
+
 <h2>3. Chúng tôi dùng dữ liệu để làm gì, và dựa trên căn cứ pháp lý nào</h2>
 
 <div class="tablewrap">
@@ -218,6 +225,11 @@
       <td>Báo cáo, bản sao nội dung bị báo cáo, quyết định; phiên bản điều khoản đã chấp nhận</td>
       <td>Lợi ích chính đáng — Đ.6(1)(f)</td>
     </tr>
+    <tr>
+      <td>Vận hành, tìm lỗi và bảo vệ dịch vụ; cập nhật app</td>
+      <td>Dữ liệu kỹ thuật (mục 2.8)</td>
+      <td>Lợi ích chính đáng — Đ.6(1)(f)</td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -261,19 +273,25 @@
     <tr>
       <td><strong>Railway</strong></td>
       <td>Máy chủ chạy backend</td>
-      <td>Dữ liệu đi qua khi xử lý</td>
+      <td>Dữ liệu đi qua khi xử lý; log kỹ thuật (mục 2.8)</td>
       <td>EU</td>
     </tr>
     <tr>
       <td><strong>Expo (EAS)</strong></td>
-      <td>Dịch vụ chuyển tiếp thông báo đẩy</td>
-      <td>Push token và <strong>nội dung thông báo</strong></td>
+      <td>Dịch vụ chuyển tiếp thông báo đẩy; cập nhật app</td>
+      <td>Push token và <strong>nội dung thông báo</strong>; hệ điều hành và mã ngẫu nhiên của lần cài</td>
       <td>Hoa Kỳ 🇺🇸</td>
     </tr>
     <tr>
       <td><strong>Google</strong></td>
-      <td>Hộp thư của hội, gửi liên kết đăng nhập; đăng nhập bằng Google; bản đồ trên Android</td>
-      <td>Email khi đăng nhập; yêu cầu tải bản đồ</td>
+      <td>Hộp thư của hội, gửi liên kết đăng nhập; đăng nhập bằng Google; bản đồ và thông báo đẩy (Firebase) trên Android</td>
+      <td>Email khi đăng nhập; yêu cầu tải bản đồ và dữ liệu kỹ thuật của bản đồ (mục 2.8); push token và nội dung thông báo</td>
+      <td>Hoa Kỳ 🇺🇸</td>
+    </tr>
+    <tr>
+      <td><strong>Apple</strong></td>
+      <td>Thông báo đẩy và bản đồ trên iPhone</td>
+      <td>Push token và nội dung thông báo; yêu cầu tải bản đồ</td>
       <td>Hoa Kỳ 🇺🇸</td>
     </tr>
     <tr>
@@ -292,10 +310,10 @@
 </table>
 </div>
 
-<p>Các bên trên xử lý dữ liệu <strong>theo chỉ dẫn của chúng tôi</strong> và không được dùng cho mục đích riêng.</p>
+<p>Các bên trên xử lý dữ liệu <strong>theo chỉ dẫn của chúng tôi</strong> và không được dùng cho mục đích riêng, <strong>trừ dữ liệu kỹ thuật của bản đồ</strong> (mục 2.8): Google dùng dữ liệu này để duy trì và cải thiện dịch vụ của chính họ.</p>
 
 <div class="note">
-  <p><strong>Chuyển dữ liệu ra ngoài EU.</strong> Ba luồng rời khỏi EU: <strong>thông báo đẩy</strong> đi qua máy chủ Expo tại Hoa Kỳ (nên đừng bao giờ coi nội dung thông báo là kênh riêng tư), <strong>đăng nhập bằng Google</strong> cùng <strong>bản đồ trên Android</strong> gọi tới hạ tầng của Google, và <strong>email chứa liên kết đăng nhập</strong> được gửi từ hộp thư của hội, do Google cung cấp. Các chuyển giao này dựa trên Điều khoản Hợp đồng Chuẩn (SCC) của Uỷ ban châu Âu và khuôn khổ EU–US Data Privacy Framework. Để hạn chế tối đa: tắt thông báo đẩy và đăng nhập bằng liên kết email; khi đó chỉ còn địa chỉ email của bạn đi qua Google, để gửi liên kết.</p>
+  <p><strong>Chuyển dữ liệu ra ngoài EU.</strong> Các luồng sau rời khỏi EU: <strong>thông báo đẩy</strong> đi qua máy chủ Expo tại Hoa Kỳ, rồi qua Google (Android) hoặc Apple (iPhone) (nên đừng bao giờ coi nội dung thông báo là kênh riêng tư), <strong>đăng nhập bằng Google</strong> cùng <strong>bản đồ trên Android</strong> gọi tới hạ tầng của Google, <strong>email chứa liên kết đăng nhập</strong> được gửi từ hộp thư của hội, do Google cung cấp, và <strong>việc kiểm tra bản cập nhật</strong> gọi tới Expo. Các chuyển giao này dựa trên Điều khoản Hợp đồng Chuẩn (SCC) của Uỷ ban châu Âu và khuôn khổ EU–US Data Privacy Framework. Để hạn chế tối đa: tắt thông báo đẩy và đăng nhập bằng liên kết email; khi đó Google chỉ còn nhận địa chỉ email của bạn, để gửi liên kết, và trên Android là dữ liệu kỹ thuật ở mục 2.8.</p>
   <p>Toàn bộ phần còn lại — hồ sơ, câu hỏi trợ lý AI, số liệu sử dụng — <strong>không rời khỏi EU</strong>.</p>
 </div>
 
@@ -312,6 +330,7 @@
     <tr><td>Hồ sơ mentor và embedding</td><td>Cho tới khi bạn xoá hồ sơ hoặc tài khoản</td></tr>
     <tr><td>Lịch sử hỏi đáp với trợ lý</td><td>Cho tới khi bạn xoá tài khoản</td></tr>
     <tr><td><strong>Số liệu sử dụng</strong></td><td><strong>13 tháng</strong>, sau đó tự động xoá vĩnh viễn</td></tr>
+    <tr><td>Log kỹ thuật của máy chủ</td><td><strong>7 ngày</strong></td></tr>
     <tr><td>Push token</td><td>Xoá khi đăng xuất hoặc tắt thông báo</td></tr>
     <tr><td>Bài viết và tin tuyển dụng bạn đăng</td><td>Tin tuyển dụng được giữ lại nhưng gỡ bỏ liên kết tới bạn khi bạn xoá tài khoản</td></tr>
     <tr><td>Báo cáo</td><td><strong>12 tháng</strong> sau khi được xử lý, sau đó tự động xoá. Khi bạn xoá tài khoản, tên bạn được gỡ khỏi các báo cáo bạn đã gửi, còn các báo cáo về bạn bị xoá</td></tr>
@@ -381,15 +400,15 @@
 
 <p><strong>Finalités et bases légales.</strong> Fonctionnement de l'application et gestion des membres (exécution du contrat, art. 6-1-b) ; annuaire des membres, rappels de démarches administratives, amélioration de la base de connaissances, mesure d'audience interne, prévention des abus et traitement des signalements (intérêt légitime, art. 6-1-f) ; carte des alumni, mise en relation avec un mentor et notifications push (consentement, art. 6-1-a, révocable à tout moment dans l'application).</p>
 
-<p><strong>Données traitées.</strong> Adresse e-mail, profil déclaré par l'utilisateur (nom, promotion, département, entreprise, ville), date d'arrivée en France et type de visa, date de naissance <em>uniquement</em> pour les mineurs sous visa mineur et à seule fin de calculer l'échéance du titre de séjour, profil de mentorat facultatif, questions posées à l'assistant, et événements d'usage strictement limités (aucune adresse IP, aucun identifiant d'appareil, aucun texte libre).</p>
+<p><strong>Données traitées.</strong> Adresse e-mail, profil déclaré par l'utilisateur (nom, promotion, département, entreprise, ville), date d'arrivée en France et type de visa, date de naissance <em>uniquement</em> pour les mineurs sous visa mineur et à seule fin de calculer l'échéance du titre de séjour, profil de mentorat facultatif, questions posées à l'assistant, événements d'usage strictement limités (aucune adresse IP, aucun identifiant d'appareil, aucun texte libre), et données techniques : journaux du serveur (adresse IP, adresse appelée, termes recherchés), données envoyées à Google par la carte sur Android (rapports de plantage, modèle d'appareil, adresse IP, identifiant aléatoire), identifiants d'installation de Firebase et d'Expo.</p>
 
-<p><strong>Destinataires.</strong> Supabase (base de données, UE), Mistral AI (modèle de langage, France), Railway (hébergement), Expo (relais de notifications push, États-Unis), Google (messagerie de l'association pour les liens de connexion, authentification et cartographie, États-Unis), Resend (e-mails au bureau en cas de signalement, sans nom ni contenu, États-Unis), OpenStreetMap/Nominatim (géocodage).</p>
+<p><strong>Destinataires.</strong> Supabase (base de données, UE), Mistral AI (modèle de langage, France), Railway (hébergement), Expo (relais de notifications push et mises à jour de l'application, États-Unis), Google (messagerie de l'association pour les liens de connexion, authentification, cartographie et notifications push sur Android, États-Unis), Apple (notifications push et cartographie sur iPhone, États-Unis), Resend (e-mails au bureau en cas de signalement, sans nom ni contenu, États-Unis), OpenStreetMap/Nominatim (géocodage). Ces prestataires agissent sur nos instructions, sauf pour les données techniques de la carte sur Android, que Google utilise pour maintenir et améliorer ses propres services.</p>
 
-<p><strong>Transferts hors UE.</strong> Les notifications push transitent par les serveurs d'Expo aux États-Unis ; l'authentification Google, l'affichage cartographique sur Android et l'envoi des liens de connexion par e-mail sollicitent l'infrastructure de Google. Ces transferts reposent sur les clauses contractuelles types de la Commission européenne et sur le cadre EU–US Data Privacy Framework. Les autres traitements — profils, questions à l'assistant, mesure d'audience — restent dans l'Union européenne.</p>
+<p><strong>Transferts hors UE.</strong> Les notifications push transitent par les serveurs d'Expo aux États-Unis, puis par Google (Android) ou Apple (iPhone) ; la recherche de mises à jour sollicite Expo ; l'authentification Google, l'affichage cartographique sur Android et l'envoi des liens de connexion par e-mail sollicitent l'infrastructure de Google. Ces transferts reposent sur les clauses contractuelles types de la Commission européenne et sur le cadre EU–US Data Privacy Framework. Les autres traitements — profils, questions à l'assistant, mesure d'audience — restent dans l'Union européenne.</p>
 
 <p><strong>Mesure d'audience.</strong> Elle est strictement interne (<em>first-party</em>) : les données ne sont transmises à aucun service tiers, ne permettent aucun suivi inter-sites ou inter-applications, sont limitées à des statistiques agrégées et sont supprimées automatiquement au bout de <strong>13 mois</strong>, conformément à la recommandation de la CNIL. Aucun outil de type Google Analytics, Firebase Analytics ou SDK publicitaire n'est utilisé.</p>
 
-<p><strong>Durées de conservation.</strong> Données de compte et de profil : jusqu'à la suppression du compte par l'utilisateur. Événements de mesure d'audience : 13 mois. Signalements : 12 mois après la décision. Jeton de notification : supprimé à la déconnexion.</p>
+<p><strong>Durées de conservation.</strong> Données de compte et de profil : jusqu'à la suppression du compte par l'utilisateur. Événements de mesure d'audience : 13 mois. Signalements : 12 mois après la décision. Journaux techniques du serveur : 7 jours. Jeton de notification : supprimé à la déconnexion.</p>
 
 <p><strong>Droits.</strong> Accès, rectification, effacement, limitation, portabilité et opposition. L'export complet des données et la suppression définitive du compte sont accessibles directement dans l'application, sans demande préalable ni délai. Pour les autres droits : <a href="mailto:avi.resp@asso-insa-lyon.fr">avi.resp@asso-insa-lyon.fr</a>. Réclamation possible auprès de la CNIL, 3 Place de Fontenoy, TSA 80715, 75334 Paris Cedex 07 — <a href="https://www.cnil.fr/fr/plaintes">cnil.fr/fr/plaintes</a>.</p>
 
