@@ -19,6 +19,7 @@ Hai việc:
 | `/privacy/` | Chính sách bảo mật của app — tiếng Việt (bản tham chiếu, URL mà app mở) + résumé tiếng Pháp |
 | `/privacy/fr/`, `/privacy/en/` | Bản dịch đầy đủ tiếng Pháp, tiếng Anh |
 | `/terms/`, `/terms/fr/`, `/terms/en/` | Điều khoản sử dụng của app — tiếng Việt (bản gốc) và hai bản dịch. App mở thẳng các URL này |
+| `/delete-account/`, `/delete-account/fr/`, `/delete-account/en/` | Cách xin xóa tài khoản khi không còn app. Google Play bắt buộc có, và URL `…/en/` được khai trong Play Console. Cách xử lý một yêu cầu nằm trong `MAINTENANCE.md` |
 | `/assets/` | `site.css` dùng chung cho trang chủ và mentions légales; logo, favicon. Các trang `privacy/` và `terms/` có style riêng nằm trong file |
 
 ## Thông tin pháp lý phải giống hệt nhau ở mọi nơi
