@@ -9,7 +9,7 @@ Trang công khai của **AVI — Association des Vietnamiens à l'INSA de Lyon**
 Hai việc:
 
 1. **Website chính thức của hội.** Apple và Google đòi một website trên tên miền riêng của tổ chức thì mới chấp nhận tài khoản developer dạng tổ chức. Trang chủ vì vậy phải ghi đúng tên pháp lý, số RNA/SIREN, trụ sở và email liên hệ.
-2. **Các tài liệu bắt buộc phải công khai của ứng dụng AVI Connect**, hiện là chính sách bảo mật.
+2. **Các tài liệu bắt buộc phải công khai của ứng dụng AVI Connect**, hiện là chính sách bảo mật và điều khoản sử dụng.
 
 | Đường dẫn | Nội dung |
 |---|---|
@@ -18,7 +18,8 @@ Hai việc:
 | `/mentions-legales/` | Mentions légales — luật Pháp (LCEN) bắt buộc với website của một tổ chức. Chỉ có tiếng Pháp |
 | `/privacy/` | Chính sách bảo mật của app — tiếng Việt (bản tham chiếu, URL mà app mở) + résumé tiếng Pháp |
 | `/privacy/fr/`, `/privacy/en/` | Bản dịch đầy đủ tiếng Pháp, tiếng Anh |
-| `/assets/` | `site.css` dùng chung cho trang chủ và mentions légales; logo, favicon. Các trang `privacy/` có style riêng nằm trong file |
+| `/terms/`, `/terms/fr/`, `/terms/en/` | Điều khoản sử dụng của app — tiếng Việt (bản gốc) và hai bản dịch. App mở thẳng các URL này |
+| `/assets/` | `site.css` dùng chung cho trang chủ và mentions légales; logo, favicon. Các trang `privacy/` và `terms/` có style riêng nằm trong file |
 
 ## Thông tin pháp lý phải giống hệt nhau ở mọi nơi
 
@@ -55,6 +56,8 @@ Từ 03/12/2026, app vẫn mở `https://vn-if.github.io/privacy/` và GitHub ch
 Sửa HTML rồi push lên `main`. GitHub Pages tự deploy trong 1–2 phút. File `.nojekyll` tắt Jekyll nên HTML được phục vụ nguyên trạng — không có bước build nào để hỏng. Xem thử trên máy: `python -m http.server` ở thư mục gốc repo (các đường dẫn bắt đầu bằng `/` nên phải chạy từ gốc, không mở file trực tiếp).
 
 Trang chủ có ba bản ngôn ngữ: sửa một bản thì sửa cả ba.
+
+**Khi sửa điều khoản sử dụng**, sửa cả ba bản `terms/` cùng số phiên bản và ngày hiệu lực (đầu trang và footer). Nếu thay đổi đủ quan trọng để hội viên phải đồng ý lại: push trang này **trước**, rồi mới tăng `TERMS_VERSION` trong `aviconnect-mobile/src/features/terms/terms.ts` và ship OTA. Tăng số đó là mọi hội viên thấy lại màn hình điều khoản ở lần mở app kế tiếp. Điều khoản và chính sách bảo mật cùng nói về cách xử lý báo cáo: sửa một bên thì đọc lại bên kia.
 
 Khi sửa chính sách bảo mật, nhớ cập nhật **ngày hiệu lực** ở đầu trang và ở footer (hai chỗ), và giữ cho bản tiếng Việt, résumé tiếng Pháp và hai bản dịch đầy đủ `fr/`, `en/` không nói khác nhau (bản tiếng Việt là bản tham chiếu). Ngày hiệu lực xuất hiện ở hai chỗ trên **mỗi** trang, tức sáu chỗ cả thảy. Sửa lỗi chính tả hay thông tin nhận dạng của hội (như lần sửa tên ngày 02/12/2026) thì không phải thay đổi về nội dung chính sách, không cần đổi ngày.
 
