@@ -272,9 +272,15 @@
     </tr>
     <tr>
       <td><strong>Google</strong></td>
-      <td>Đăng nhập bằng Google; bản đồ trên Android</td>
+      <td>Hộp thư của hội, gửi liên kết đăng nhập; đăng nhập bằng Google; bản đồ trên Android</td>
       <td>Email khi đăng nhập; yêu cầu tải bản đồ</td>
       <td>Hoa Kỳ 🇺🇸</td>
+    </tr>
+    <tr>
+      <td><strong>Resend</strong></td>
+      <td>Gửi email cho ban chấp hành khi có báo cáo</td>
+      <td>Loại nội dung và lý do báo cáo — <strong>không có tên, không có nội dung</strong></td>
+      <td>Hoa Kỳ 🇺🇸 (gửi từ máy chủ trong EU)</td>
     </tr>
     <tr>
       <td><strong>OpenStreetMap (Nominatim)</strong></td>
@@ -289,7 +295,7 @@
 <p>Các bên trên xử lý dữ liệu <strong>theo chỉ dẫn của chúng tôi</strong> và không được dùng cho mục đích riêng.</p>
 
 <div class="note">
-  <p><strong>Chuyển dữ liệu ra ngoài EU.</strong> Hai luồng rời khỏi EU: <strong>thông báo đẩy</strong> đi qua máy chủ Expo tại Hoa Kỳ (nên đừng bao giờ coi nội dung thông báo là kênh riêng tư), và <strong>đăng nhập bằng Google</strong> cùng <strong>bản đồ trên Android</strong> gọi tới hạ tầng của Google. Các chuyển giao này dựa trên Điều khoản Hợp đồng Chuẩn (SCC) của Uỷ ban châu Âu và khuôn khổ EU–US Data Privacy Framework. Nếu bạn muốn tránh hoàn toàn: tắt thông báo đẩy và đăng nhập bằng liên kết email thay vì Google.</p>
+  <p><strong>Chuyển dữ liệu ra ngoài EU.</strong> Ba luồng rời khỏi EU: <strong>thông báo đẩy</strong> đi qua máy chủ Expo tại Hoa Kỳ (nên đừng bao giờ coi nội dung thông báo là kênh riêng tư), <strong>đăng nhập bằng Google</strong> cùng <strong>bản đồ trên Android</strong> gọi tới hạ tầng của Google, và <strong>email chứa liên kết đăng nhập</strong> được gửi từ hộp thư của hội, do Google cung cấp. Các chuyển giao này dựa trên Điều khoản Hợp đồng Chuẩn (SCC) của Uỷ ban châu Âu và khuôn khổ EU–US Data Privacy Framework. Để hạn chế tối đa: tắt thông báo đẩy và đăng nhập bằng liên kết email; khi đó chỉ còn địa chỉ email của bạn đi qua Google, để gửi liên kết.</p>
   <p>Toàn bộ phần còn lại — hồ sơ, câu hỏi trợ lý AI, số liệu sử dụng — <strong>không rời khỏi EU</strong>.</p>
 </div>
 
@@ -377,9 +383,9 @@
 
 <p><strong>Données traitées.</strong> Adresse e-mail, profil déclaré par l'utilisateur (nom, promotion, département, entreprise, ville), date d'arrivée en France et type de visa, date de naissance <em>uniquement</em> pour les mineurs sous visa mineur et à seule fin de calculer l'échéance du titre de séjour, profil de mentorat facultatif, questions posées à l'assistant, et événements d'usage strictement limités (aucune adresse IP, aucun identifiant d'appareil, aucun texte libre).</p>
 
-<p><strong>Destinataires.</strong> Supabase (base de données, UE), Mistral AI (modèle de langage, France), Railway (hébergement), Expo (relais de notifications push, États-Unis), Google (authentification et cartographie, États-Unis), OpenStreetMap/Nominatim (géocodage).</p>
+<p><strong>Destinataires.</strong> Supabase (base de données, UE), Mistral AI (modèle de langage, France), Railway (hébergement), Expo (relais de notifications push, États-Unis), Google (messagerie de l'association pour les liens de connexion, authentification et cartographie, États-Unis), Resend (e-mails au bureau en cas de signalement, sans nom ni contenu, États-Unis), OpenStreetMap/Nominatim (géocodage).</p>
 
-<p><strong>Transferts hors UE.</strong> Les notifications push transitent par les serveurs d'Expo aux États-Unis ; l'authentification Google et l'affichage cartographique sur Android sollicitent l'infrastructure de Google. Ces transferts reposent sur les clauses contractuelles types de la Commission européenne et sur le cadre EU–US Data Privacy Framework. Les autres traitements — profils, questions à l'assistant, mesure d'audience — restent dans l'Union européenne.</p>
+<p><strong>Transferts hors UE.</strong> Les notifications push transitent par les serveurs d'Expo aux États-Unis ; l'authentification Google, l'affichage cartographique sur Android et l'envoi des liens de connexion par e-mail sollicitent l'infrastructure de Google. Ces transferts reposent sur les clauses contractuelles types de la Commission européenne et sur le cadre EU–US Data Privacy Framework. Les autres traitements — profils, questions à l'assistant, mesure d'audience — restent dans l'Union européenne.</p>
 
 <p><strong>Mesure d'audience.</strong> Elle est strictement interne (<em>first-party</em>) : les données ne sont transmises à aucun service tiers, ne permettent aucun suivi inter-sites ou inter-applications, sont limitées à des statistiques agrégées et sont supprimées automatiquement au bout de <strong>13 mois</strong>, conformément à la recommandation de la CNIL. Aucun outil de type Google Analytics, Firebase Analytics ou SDK publicitaire n'est utilisé.</p>
 
